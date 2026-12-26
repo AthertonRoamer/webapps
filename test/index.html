@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Old Cave</title>
+<style>
+  body { max-width: 36rem; margin: 3rem auto; padding: 0 1rem; background: #14161a; color: #e6e1d3; font: 1.1rem/1.6 Georgia, serif; }
+  button { display: block; width: 100%; margin: .5rem 0; padding: .7rem 1rem; background: #242830; color: inherit; border: 1px solid #4a5060; border-radius: 6px; font: inherit; text-align: left; cursor: pointer; }
+  button:hover, button:focus-visible { background: #343a46; }
+</style>
+</head>
+<body>
+<h1>The Old Cave</h1>
+<p id="text" aria-live="polite"></p>
+<div id="choices"></div>
+
+<script>
+// Each scene has text and a list of choices: [label, next scene].
+// To extend the story, add a scene and point a choice at it.
+const scenes = {
+  start: {
+    text: "You stand at the mouth of a dark cave. A lantern sits on a rock beside you.",
+    choices: [["Take the lantern and go in", "litCave"], ["Go in without it", "darkCave"], ["Go home", "home"]]
+  },
+  darkCave: {
+    text: "It is pitch black. Something growls nearby.",
+    choices: [["Keep walking", "pit"], ["Back out slowly", "start"]]
+  },
+  litCave: {
+    text: "Your lantern reveals a sleeping dragon curled around a treasure chest. A narrow tunnel leads left.",
+    choices: [["Sneak to the chest", "treasure"], ["Poke the dragon", "dragon"], ["Take the tunnel", "tunnel"]]
+  },
+  tunnel: {
+    text: "The tunnel opens onto a moonlit underground lake. It's beautiful, but a dead end.",
+    choices: [["Return to the dragon's chamber", "litCave"]]
+  },
+  pit: { text: "You step into a deep pit. THE END." },
+  dragon: { text: "The dragon wakes up, and it is not a morning dragon. You are toast. THE END." },
+  treasure: { text: "You tiptoe past the dragon, fill your pockets with gold, and slip away. YOU WIN!" },
+  home: { text: "You go home and have a nice cup of tea. A quiet sort of victory. THE END." }
+};
+
+function show(name) {
+  const scene = scenes[name];
+  document.getElementById("text").textContent = scene.text;
+  const buttons = (scene.choices || [["Play again", "start"]]).map(([label, next]) => {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.onclick = () => show(next);
+    return button;
+  });
+  document.getElementById("choices").replaceChildren(...buttons);
+}
+
+show("start");
+</script>
+</body>
+</html>
